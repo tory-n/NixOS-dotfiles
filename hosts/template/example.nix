@@ -1,18 +1,24 @@
-{ config, pkgs, lib, inputs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
   ];
-  
-# ── Networking ──────────────────────────────────────────────────────
+
+  # ── Networking ──────────────────────────────────────────────────────
   networking.hostName = "user";
   networking.networkmanager.enable = true;
-  
-# ── Boot ────────────────────────────────────────────────────────────
+
+  # ── Boot ────────────────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  
-# ── Hardware ────────────────────────────────────────────────────────
+
+  # ── Hardware ────────────────────────────────────────────────────────
   hardware.enableRedistributableFirmware = true;
 
   hardware.bluetooth = {
@@ -31,24 +37,26 @@
     variant = "";
     options = "caps:super";
   };
-  
-# ── user account ───────────────────────────────────────────────────
+
+  # ── user account ───────────────────────────────────────────────────
   users.users.user = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
-    initialPassword = "changeme";  # change after first login with `passwd`
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
+    initialPassword = "changeme"; # change after first login with `passwd`
   };
 
   # ── home management ────────────────────────────────────────────────
   home-manager = {
-            backupFileExtension = "backup";
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = { inherit inputs; };
-            users.user = import ./home.nix;
-          };
+    backupFileExtension = "backup";
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.user = import ./home.nix;
+  };
 
-  
   # Do NOT change this after the initial install.
   system.stateVersion = "26.05";
 }

@@ -1,10 +1,16 @@
-{ config, pkgs, lib, inputs, ... }:
 {
-imports = [
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
+{
+  imports = [
     inputs.musnix.nixosModules.musnix
     inputs.septabee-nix.nixosModules.default
   ];
-# Software
+  # Software
   environment.systemPackages = with pkgs; [
     reaper
     lsp-plugins
@@ -20,10 +26,10 @@ imports = [
     decent-sampler
     pipewire.jack
   ];
-# Config
+  # Config
   musnix = {
-    enable          = true;
-    rtcqs.enable    = true;
+    enable = true;
+    rtcqs.enable = true;
     # kernel.realtime = true;  # compiles the kernel locally; slow
   };
 
@@ -33,4 +39,3 @@ imports = [
     waylandSupport = true;
   };
 }
-  

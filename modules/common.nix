@@ -1,15 +1,21 @@
-{ config, pkgs, lib, inputs, ... }:
 {
-imports = [
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
+{
+  imports = [
     inputs.owly.nixosModules.default
   ];
   time.timeZone = "Asia/Singapore";
 
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
-    LC_PAPER       = "en_GB.UTF-8"; # A4
+    LC_PAPER = "en_GB.UTF-8"; # A4
     LC_MEASUREMENT = "en_GB.UTF-8"; # metric
-    LC_TIME        = "en_GB.UTF-8"; # 24h, DD/MM
+    LC_TIME = "en_GB.UTF-8"; # 24h, DD/MM
   };
 
   i18n.inputMethod = {
@@ -27,13 +33,13 @@ imports = [
   environment.sessionVariables.XMODIFIERS = "@im=fcitx";
   services.fwupd.enable = true;
   services.fstrim.enable = true;
-# ── User ────────────────────────────────────────────────────────────
-  
+  # ── User ────────────────────────────────────────────────────────────
+
   services.flatpak.enable = true;
   programs.fish.enable = true;
   services.desktopManager.plasma6.enable = true;
-  
-# ── Printing / scanning ─────────────────────────────────────────────
+
+  # ── Printing / scanning ─────────────────────────────────────────────
   services.printing.enable = true;
 
   services.avahi = {
@@ -52,7 +58,7 @@ imports = [
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-# ── font packages ─────────────────────────────────────────────
+  # ── font packages ─────────────────────────────────────────────
   fonts = {
     enableDefaultPackages = true;
     fontDir.enable = true;
@@ -77,26 +83,29 @@ imports = [
       };
     };
   };
-# ── airdrop and nix ─────────────────────────────────────────────
+  # ── airdrop and nix ─────────────────────────────────────────────
   # Owly (AirDrop protocol)
   services.owly = {
     enable = true;
     settings.allow_untested = true;
   };
-  
+
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   programs.nh = {
     enable = true;
     flake = "/home/toryn/NixOS-dotfiles";
     clean = {
-    enable = true;
-    extraArgs = "--keep-since 7d --keep 5";
+      enable = true;
+      extraArgs = "--keep-since 7d --keep 5";
     };
   };
   nix.optimise.automatic = true;
   boot.loader.systemd-boot.configurationLimit = 10;
-# ── utilities and packages  ─────────────────────────────────────────────
+  # ── utilities and packages  ─────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     bitwarden-desktop
     brightnessctl

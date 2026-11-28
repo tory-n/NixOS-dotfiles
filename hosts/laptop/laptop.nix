@@ -1,4 +1,10 @@
-{ config, pkgs, lib, inputs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -7,20 +13,26 @@
     isNormalUser = true;
     description = "toryn";
     shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" "scanner" "lp" "audio" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "scanner"
+      "lp"
+      "audio"
+    ];
     packages = with pkgs; [
       kdePackages.kate
     ];
   };
-# ── Networking ──────────────────────────────────────────────────────
+  # ── Networking ──────────────────────────────────────────────────────
   networking.hostName = "tori-1";
   networking.networkmanager.enable = true;
-  
-# ── Boot ────────────────────────────────────────────────────────────
+
+  # ── Boot ────────────────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  
-# ── Hardware ────────────────────────────────────────────────────────
+
+  # ── Hardware ────────────────────────────────────────────────────────
   hardware.enableRedistributableFirmware = true;
 
   hardware.bluetooth = {
@@ -43,9 +55,9 @@
   # ── Fingerprint ─────────────────────────────────────────────────────
   services.fprintd.enable = true;
   security.pam.services.login.fprintAuth = false;
-  security.pam.services.sudo.fprintAuth  = true;
-  security.pam.services.ly.fprintAuth    = false;
-security.pam.services.sudo.rules.auth.fprintd.settings.timeout = 5;
+  security.pam.services.sudo.fprintAuth = true;
+  security.pam.services.ly.fprintAuth = false;
+  security.pam.services.sudo.rules.auth.fprintd.settings.timeout = 5;
   security.pam.services.polkit-1.fprintAuth = true;
   security.polkit.enable = true;
   security.polkit.extraConfig = ''
@@ -56,35 +68,35 @@ security.pam.services.sudo.rules.auth.fprintd.settings.timeout = 5;
       }
     });
   '';
-  
+
   # ── home management ────────────────────────────────────────────────
   home-manager = {
-            backupFileExtension = "backup";
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = { inherit inputs; };
-            users.toryn = import ./home.nix;
-          };
+    backupFileExtension = "backup";
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.toryn = import ./home.nix;
+  };
 
   # ── Power management ────────────────────────────────────────────────
   services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
     settings = {
-      CPU_BOOST_ON_AC  = 1;
+      CPU_BOOST_ON_AC = 1;
       CPU_BOOST_ON_BAT = 0;
 
-      CPU_ENERGY_PERF_POLICY_ON_AC  = "performance";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
       CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
 
-      CPU_SCALING_GOVERNOR_ON_AC  = "performance";
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
       CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
 
-      CPU_HWP_DYN_BOOST_ON_AC  = 1;
+      CPU_HWP_DYN_BOOST_ON_AC = 1;
       CPU_HWP_DYN_BOOST_ON_BAT = 0;
 
-      CPU_MIN_PERF_ON_AC  = 0;
-      CPU_MAX_PERF_ON_AC  = 100;
+      CPU_MIN_PERF_ON_AC = 0;
+      CPU_MAX_PERF_ON_AC = 100;
       CPU_MIN_PERF_ON_BAT = 0;
       CPU_MAX_PERF_ON_BAT = 60;
     };
@@ -92,12 +104,11 @@ security.pam.services.sudo.rules.auth.fprintd.settings.timeout = 5;
   # performance boosting with compression in ram
   zramSwap.enable = true;
 
-
   services.logind.settings.Login = {
-    HandleLidSwitch              = "suspend"; # on battery
-    HandleLidSwitchExternalPower = "lock";    # on AC
-    HandleLidSwitchDocked        = "lock";
-    HandlePowerKey               = "ignore";
+    HandleLidSwitch = "suspend"; # on battery
+    HandleLidSwitchExternalPower = "lock"; # on AC
+    HandleLidSwitchDocked = "lock";
+    HandlePowerKey = "ignore";
   };
   # Do NOT change this after the initial install.
   system.stateVersion = "26.05";

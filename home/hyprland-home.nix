@@ -1,5 +1,10 @@
 # Hyprland session: compositor config, idle/lock, notifications.
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -7,14 +12,16 @@
     portalPackage = null;
     systemd.enable = false;
     plugins = [
-      "${inputs.hyprglass.packages.${pkgs.stdenv.hostPlatform.system}.hyprglass-nixpkgs}/lib/libhyprglass.so"
+      "${
+        inputs.hyprglass.packages.${pkgs.stdenv.hostPlatform.system}.hyprglass-nixpkgs
+      }/lib/libhyprglass.so"
       #(inputs.Hyprspace.packages.${pkgs.stdenv.hostPlatform.system}.Hyprspace.overrideAttrs (old: {
       #  buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.hyprlang ];
       #}))
     ];
     extraConfig = builtins.readFile ./hyprland.lua;
   };
-  
+
   home.file."${config.home.homeDirectory}/.config/hypr/conf".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixOS-dotfiles/hypr/conf";
 
@@ -29,7 +36,7 @@
         before_sleep_cmd = "loginctl lock-session";
         after_sleep_cmd = "hyprctl dispatch dpms on";
       };
-      
+
       listener = [
         {
           timeout = 90;
@@ -38,7 +45,7 @@
         {
           timeout = 900;
           on-timeout = "sh -c 'cat /sys/class/power_supply/ADP1/online | grep -q 0 && systemctl suspend'";
-        } 
+        }
         # take note that the above is hardware-specific
         {
           timeout = 330;
@@ -72,7 +79,7 @@
       "urgency=low" = {
         border-color = "#908caa";
       };
-      
+
       "urgency=high" = {
         border-color = "#ebbcba";
         text-color = "#e0def4";
@@ -81,4 +88,3 @@
     };
   };
 }
-
