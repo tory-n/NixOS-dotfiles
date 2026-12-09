@@ -24,6 +24,8 @@
       kdePackages.kate
     ];
   };
+  programs.niri.enable = true;
+  
   # ── Networking ──────────────────────────────────────────────────────
   networking.hostName = "tori-1";
   networking.networkmanager.enable = true;
@@ -31,6 +33,7 @@
   # ── Boot ────────────────────────────────────────────────────────────
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.supportedFilesystems.apfs = true;
 
   # ── Hardware ────────────────────────────────────────────────────────
   hardware.enableRedistributableFirmware = true;

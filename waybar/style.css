@@ -5,19 +5,35 @@
   font-family: "LINE Seed JP", "GoogleSansCode NF", monospace;
   font-size: 12px;
   border: none;
-  border-radius: 5px;
+  border-radius:6px;
+  margin-top: 0.5px;
+  margin-bottom: 0.5px;
   min-height: 0;
 }
 
 window#waybar {
-  background: @window-background;
+  background: @transparent;
   color: @foreground;
-  border: 3px solid @border-color;
-  border-radius: 0px;
-  margin-top: 10000px;
+  border: 3px solid @transparent;
+  border-radius: 12px;
+  margin-top: 0px;
   margin-left: 0px;
   margin-right: 0px;
 }
+
+.modules-left,
+.modules-right {
+    background-color: @mantle;
+    border-radius: 12px;
+    padding: 0 10px;
+}
+
+.modules-center {
+    background-color: @mantle;
+    border-radius: 12px;
+    padding: 0 10px;
+}
+
 
 #custom-menu, #custom-cava, #pulseaudio, #clock, #mpris, #window,
 #backlight, #memory, #cpu, #network, #disk, #tray, #language,
@@ -41,7 +57,7 @@ window#waybar {
   text-shadow: none;
 }
 #workspaces button.empty   { color: @disabled; }
-#workspaces button.active  { background: @background-alt; border-bottom: 3px solid @primary; }
+#workspaces button.active  { background: @background-alt; }
 #workspaces button.urgent  { background: @alert; }
 
 #custom-cava { color: @purple; }

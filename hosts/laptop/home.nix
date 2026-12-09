@@ -22,6 +22,9 @@
   home.file."Documents/Obsidian Vault/source".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixOS-dotfiles";
 
+  home.file."${config.home.homeDirectory}/.config/niri/config.kdl".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixOS-dotfiles/niri/config.kdl";
+
   # laptop-only (battery alerts)
   services.poweralertd.enable = true;
 }

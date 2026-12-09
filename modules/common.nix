@@ -109,7 +109,9 @@
   environment.systemPackages = with pkgs; [
     bitwarden-desktop
     brightnessctl
+    darktable
     fastfetch
+    fzf
     gh
     git
     jq
@@ -132,5 +134,7 @@
     (pkgs.python3.withPackages (ps: [
       ps.sympy
     ]))
+    zoxide
+
   ];
 }

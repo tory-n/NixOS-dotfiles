@@ -13,6 +13,7 @@ hl.bind(mainMod .. " + SHIFT + Q",            hl.dsp.exec_cmd("command -v hyprsh
 hl.bind(mainMod .. " + S",                    hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + S",            hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + R",                    hl.dsp.layout("togglesplit"))   -- dwindle only
+hl.bind(mainMod .. " + C",                    function() hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" })) end, { description = "Toggle fullscreen" })
 
 -- Reload config
 hl.bind(mainMod .. " + CTRL + R",             hl.dsp.exec_cmd("hyprctl reload"))
@@ -63,9 +64,8 @@ hl.bind(mainMod .. " + M", function()
     if not active then return end
 
     hl.dispatch(hl.dsp.window.move({
-        workspace = hidden_ws,
+        workspace = "special:minimized", 
         window = active,
         follow = false,
     }))
 end)
-

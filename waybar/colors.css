@@ -22,15 +22,16 @@
 @define-color overlay0   #403d52;
 @define-color surface2   #403d52;
 @define-color surface1   #26233a;
-@define-color surface0   #1f1d2e;
+@define-color surface0   alpha(#1f1d2e, 0.4);
 @define-color base       alpha(#191724, 0.8);
 @define-color mantle     alpha(#14111f, 0.4);
+@define-color transparent alpha(#000000, 0.0);
 @define-color crust      #110f1c;
 
 /* Semantic aliases carried over from the Polybar [colors] section */
 @define-color background        @base;
 @define-color window-background @base;
-@define-color background-alt    @base;
+@define-color background-alt    @surface0;
 @define-color border-color      @mantle;
 @define-color foreground        @text;
 @define-color primary           @text;

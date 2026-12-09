@@ -21,6 +21,11 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    match  = { class = "waybar" },
+    opaque = true,
+})
+
+hl.window_rule({
     name  = "move-hyprland-run",
     match = { class = "hyprland-run" },
     move  = "20 monitor_h-120",
@@ -35,6 +40,6 @@ hl.window_rule({
 
 -- Layer rules
 hl.layer_rule({ match = { namespace = "vicinae"  }, blur = true })
-hl.layer_rule({ match = { namespace = "main"     }, blur = true })
+hl.layer_rule({ match = { namespace = "main"     }, blur = true, ignore_alpha = 0.0})
 hl.layer_rule({ match = { namespace = "nwg-dock" }, blur = true })
 

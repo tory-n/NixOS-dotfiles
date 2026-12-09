@@ -1,0 +1,20 @@
+// ~/.config/waybar/config.jsonc
+// this waybar configuration is based on it's FOSS's polybar configuration.
+[
+  {
+    "name": "main",
+    "layer": "top",
+    "position": "top",
+    "height": 20,
+    "margin-top": 5,
+    "margin-left": 10,
+    "margin-right": 10,
+    "include": ["~/.config/waybar/modules.jsonc"],
+
+    "modules-left": ["niri/workspaces", "pulseaudio"],
+    "modules-center": ["clock", "niri/window"],
+    "modules-right": ["disk", "tray", "battery", "custom/power"
+    ]
+  },
+]
+

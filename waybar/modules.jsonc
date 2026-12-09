@@ -107,5 +107,14 @@
     "format": "⭘",
     "on-click": "vicinae vicinae://launch/power",
     "tooltip": false
-  }
+  },
+  "niri/workspaces": {   
+    "format": "{index}" 
+  },
+   "niri/window": { 
+    "format": "{app_id}", 
+    "max-length": 20, 
+    "separate-outputs": true 
+  },
+  
 }
