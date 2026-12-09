@@ -11,10 +11,11 @@
     "margin-right": 10,
     "include": ["~/.config/waybar/modules.jsonc"],
 
-    "modules-left": ["niri/workspaces", "pulseaudio"],
+    "modules-left": [ "pulseaudio"],
     "modules-center": ["clock", "niri/window"],
     "modules-right": ["disk", "tray", "battery", "custom/power"
     ]
   },
 ]
 
+    

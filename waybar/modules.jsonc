@@ -108,7 +108,7 @@
     "on-click": "vicinae vicinae://launch/power",
     "tooltip": false
   },
-  "niri/workspaces": {   
+  "ext/workspaces": {   
     "format": "{index}" 
   },
    "niri/window": { 

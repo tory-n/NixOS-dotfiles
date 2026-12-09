@@ -1,8 +1,8 @@
 // ~/NixOS-dotfiles/niri/config.kdl
-// Basic niri config that mirrors the Hyprland setup (keybinds, input, startup).
-// Check it before logging in:  niri validate -c ~/NixOS-dotfiles/niri/config.kdl
-// Niri reloads this file automatically when you save it (no reload keybind needed).
-// Full option list: https://niri-wm.github.io/niri/Configuration:-Introduction
+output "eDP-1" {
+    scale 1.0
+}
+
 
 input {
     keyboard {
@@ -16,14 +16,12 @@ input {
         tap
         natural-scroll
     }
-
-    // Same idea as follow_mouse = 1 in Hyprland.
     focus-follows-mouse max-scroll-amount="0%"
 }
 
 layout {
     gaps 10
-    center-focused-column "never"
+    center-focused-column "always"
 
     preset-column-widths {
         proportion 0.33333
@@ -32,7 +30,6 @@ layout {
     }
     default-column-width { proportion 0.5; }
 
-    // Rose-pine: iris (active) and muted (inactive).
     focus-ring {
         width 2
         active-color "#c4a7e7"
@@ -43,23 +40,18 @@ layout {
         off
     }
 }
-
-// Ask apps to drop their own title bars so rounded corners and rings look right.
 prefer-no-csd
+screenshot-path "/home/toryn/Pictures/"
 
-// Your Hyprland screenshots only copy to the clipboard, so don't save files.
-screenshot-path null
-
-// Rounded corners, like rounding = 10 in Hyprland.
 window-rule {
     geometry-corner-radius 10
     clip-to-geometry true
+    opacity 0.75
+    draw-border-with-background false
+    background-effect { 
+      blur true 
+    }
 }
-
-// Stand-in for Hyprland's special:hidden workspace. Super+M sends windows here.
-workspace "hidden"
-
-// Startup (replaces autostart.lua). nwg-dock-hyprland is left out: it needs Hyprland.
 spawn-at-startup "hyprpaper"
 spawn-at-startup "vicinae" "server"
 spawn-at-startup "nm-applet" "--indicator"
@@ -74,11 +66,9 @@ binds {
     Mod+W      hotkey-overlay-title="Browser: zen"            { spawn "zen-beta"; }
     Mod+Space  hotkey-overlay-title="Launcher: vicinae"       { spawn "vicinae" "toggle"; }
 
-    // Windows
     Mod+Q repeat=false { close-window; }
     Mod+Shift+Q        { quit; }
     Mod+S              { toggle-window-floating; }
-    // No pseudo-tiling or splits in niri; Mod+R cycles column width instead.
     Mod+R              { switch-preset-column-width; }
 
     // Focus
@@ -87,7 +77,6 @@ binds {
     Mod+Up    { focus-window-up; }
     Mod+Down  { focus-window-down; }
 
-    // Move things around (niri-specific, needed to arrange columns)
     Mod+Ctrl+Left  { move-column-left; }
     Mod+Ctrl+Right { move-column-right; }
     Mod+Ctrl+Up    { move-window-up; }
@@ -99,13 +88,8 @@ binds {
     Mod+Minus      { set-column-width "-10%"; }
     Mod+Equal      { set-column-width "+10%"; }
 
-    // Overview (zoomed-out view of workspaces; replaces Hyprspace).
-    // A four-finger swipe up on the touchpad also opens it, built in.
     Mod+Tab { toggle-overview; }
 
-    // Workspaces: Mod+[0-9] to switch, Mod+Shift+[0-9] to move the window.
-    // Niri workspaces are dynamic and stacked vertically, so indices past the
-    // number of open workspaces all point at the bottom (empty) one.
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
@@ -125,21 +109,17 @@ binds {
     Mod+Shift+7 { move-window-to-workspace 7; }
     Mod+Shift+8 { move-window-to-workspace 8; }
     Mod+Shift+9 { move-window-to-workspace 9; }
-    Mod+Shift+0 { move-window-to-workspace 10; }
+    Mod+Shift+0 { move-window-to-workspace 10;}
 
-    // Hide a window (stand-in for special:hidden). Focus may follow the window.
-    Mod+M { move-window-to-workspace "hidden"; }
-
-    // Mod + scroll wheel switches workspaces. Mod + left/right drag for moving
-    // and resizing windows is built into niri (not a bind).
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
 
-    // Screenshots (niri's built-in UI, copied to the clipboard)
+    Mod+Shift+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+    Mod+Shift+WheelScrollUp   cooldown-ms=150 { focus-column-left; }
+
     Print     { screenshot; }
     Mod+Print { screenshot-screen; }
 
-    // Volume / brightness (same commands as binds.lua)
     XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
     XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
     XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
@@ -147,9 +127,9 @@ binds {
     XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "brightnessctl -e4 -n2 set 5%+"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl -e4 -n2 set 5%-"; }
 
-    // Media keys
     XF86AudioNext  allow-when-locked=true { spawn-sh "playerctl next"; }
     XF86AudioPause allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioPlay  allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioPrev  allow-when-locked=true { spawn-sh "playerctl previous"; }
 }
+
