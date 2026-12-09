@@ -24,7 +24,7 @@
     portalPackage =
       inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   };
-
+  services.displayManager.defaultSession = lib.mkForce "hyprland";
   programs.dconf.enable = true;
   security.pam.services.hyprlock = { };
   xdg.portal = {
