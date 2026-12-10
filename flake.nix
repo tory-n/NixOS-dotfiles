@@ -41,6 +41,15 @@
 
     # audio driver configuration
     musnix.url = "github:musnix/musnix";
+    
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dms-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
   outputs =
@@ -64,7 +73,7 @@
         modules = [
           inputs.home-manager.nixosModules.home-manager
           ./hosts/laptop/laptop.nix
-          ./modules/hyprland.nix
+          # ./modules/hyprland.nix
           ./modules/music.nix
           ./modules/common.nix
         ];

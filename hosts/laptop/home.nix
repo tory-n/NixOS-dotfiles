@@ -7,7 +7,7 @@
 
 {
   imports = [
-    ../../home/hyprland-home.nix
+    # ../../home/hyprland-home.nix
     ../../home/gtk-home.nix
   ];
 
@@ -18,7 +18,7 @@
   home.packages = [
     pkgs.ripgrep
   ];
-
+  
   home.file."Documents/Obsidian Vault/source".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixOS-dotfiles";
 
