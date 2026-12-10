@@ -17,7 +17,10 @@
     };
   };
   programs.niri.enable = true;
-  programs.dms.enable = true;
+  programs.dms-shell = {
+    enable = true;
+    systemd.enable = true;
+  };
   services.displayManager.defaultSession = lib.mkForce "niri";
   programs.dconf.enable = true;
   xdg.portal = {

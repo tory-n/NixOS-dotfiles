@@ -76,6 +76,7 @@
           # ./modules/hyprland.nix
           ./modules/music.nix
           ./modules/common.nix
+          ./modules/niri.nix
         ];
       };
 

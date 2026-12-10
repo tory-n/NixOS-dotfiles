@@ -20,7 +20,7 @@ input {
 }
 
 layout {
-    gaps 10
+    gaps 5
     center-focused-column "never"
 
     preset-column-widths {
@@ -44,18 +44,19 @@ prefer-no-csd
 screenshot-path "/home/toryn/Pictures/"
 
 window-rule {
-    geometry-corner-radius 10
+    geometry-corner-radius 5
     clip-to-geometry true
-    opacity 0.75
+    //opacity 0.75
     draw-border-with-background false
     background-effect { 
       blur true 
     }
 }
-spawn-at-startup "hyprpaper"
+// spawn-at-startup "hyprpaper"
 spawn-at-startup "vicinae" "server"
 spawn-at-startup "nm-applet" "--indicator"
-spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc"
+spawn-at-startup "dms" "run"
+// spawn-sh-at-startup "waybar -c ~/.config/waybar/config-niri.jsonc"
 
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }

@@ -10,15 +10,15 @@
   gtk = {
     enable = true;
     theme = {
-      name = "rose-pine";
-      package = inputs.nixpkgs-old.legacyPackages.${pkgs.stdenv.hostPlatform.system}.rose-pine-gtk-theme;
+      name = "WhiteSur-Dark";
+      package = pkgs.whitesur-gtk-theme;
     };
 
     gtk4.theme = config.gtk.theme;
 
     iconTheme = {
-      name = "rose-pine";
-      package = pkgs.rose-pine-icon-theme;
+      name = "WhiteSur-dark";
+      package = pkgs.Whitesur-icon-theme;
     };
 
     cursorTheme = {
