@@ -7,7 +7,10 @@ Hyprland and waybar configurations are included. Install your own wallpaper and 
 
 At the time of writing, the rose-pine theme was in use, but I expect to change it and forget to update.
 
+I later changed to DMS because.
+
 # Showcase
+<img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/12ea6b3b-d8dd-496f-9b22-365a0a267a58" />
 
 
 ## Install
