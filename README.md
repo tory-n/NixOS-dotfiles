@@ -8,7 +8,7 @@ Hyprland and waybar configurations are included. Install your own wallpaper and 
 At the time of writing, the rose-pine theme was in use, but I expect to change it and forget to update.
 
 # Showcase
-<img src="https://github.com/user-attachments/assets/e2686426-5776-43f2-93c1-97b45bd159cc" />
+
 
 ## Install
 Run the following commands from your home directory to install the template configuration on your device with all modules enabled.

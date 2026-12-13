@@ -37,7 +37,7 @@
 
   # ── Hardware ────────────────────────────────────────────────────────
   hardware.enableRedistributableFirmware = true;
-
+  # hardware.opentabletdriver.enable = true;
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -115,4 +115,36 @@
   };
   # Do NOT change this after the initial install.
   system.stateVersion = "26.05";
+
+  systemd.services.mouse-super-shift = {
+    description = "Map mouse button to Super + Shift";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-udev-settle.service" ];
+    serviceConfig = {
+      Restart = "always";
+      RestartSec = "2s";
+      ExecStart = ''
+        ${pkgs.evsieve}/bin/evsieve \
+          --input /dev/input/by-id/usb-Logitech_G102_Prodigy_Gaming_Mouse_077538663538-event-mousegrab \
+          --map btn:side key:leftmeta key:leftshift \
+          --output
+      '';
+    };
+  };
+  systemd.services.mouse-super = {
+    description = "Map mouse button to Super";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-udev-settle.service" ];
+    serviceConfig = {
+      Restart = "always";
+      RestartSec = "2s";
+      ExecStart = ''
+        ${pkgs.evsieve}/bin/evsieve \
+          --input /dev/input/by-id/usb-Logitech_G102_Prodigy_Gaming_Mouse_077538663538-event-mousegrab \
+          --map btn:extra key:leftmeta \
+          --output
+      '';
+    };
+  };
+
 }

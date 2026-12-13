@@ -10,7 +10,7 @@
   gtk = {
     enable = true;
     theme = {
-      name = "WhiteSur-Dark";
+      name = "WhiteSur-dark";
       package = pkgs.whitesur-gtk-theme;
     };
 
@@ -18,7 +18,7 @@
 
     iconTheme = {
       name = "WhiteSur-dark";
-      package = pkgs.Whitesur-icon-theme;
+      package = pkgs.whitesur-icon-theme;
     };
 
     cursorTheme = {
@@ -55,6 +55,6 @@
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
-    gtk-theme = "rose-pine";
+    gtk-theme = "WhiteSur-dark";
   };
 }

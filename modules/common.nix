@@ -131,6 +131,7 @@
     unzip
     vlc
     wl-clipboard
+    xwayland-satellite
     (pkgs.python3.withPackages (ps: [
       ps.sympy
     ]))

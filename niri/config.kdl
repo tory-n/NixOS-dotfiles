@@ -32,7 +32,7 @@ layout {
 
     focus-ring {
         width 2
-        active-color "#c4a7e7"
+        active-color "#c4c4c4"
         inactive-color "#6e6a86"
     }
 
@@ -46,12 +46,19 @@ screenshot-path "/home/toryn/Pictures/"
 window-rule {
     geometry-corner-radius 5
     clip-to-geometry true
-    //opacity 0.75
+    opacity 0.90
     draw-border-with-background false
     background-effect { 
       blur true 
+      xray false
     }
 }
+window-rule {
+    match app-id=r"^org\.darktable\.darktable$"
+    opacity 1.0
+}
+
+
 // spawn-at-startup "hyprpaper"
 spawn-at-startup "vicinae" "server"
 spawn-at-startup "nm-applet" "--indicator"
@@ -134,3 +141,9 @@ binds {
     XF86AudioPrev  allow-when-locked=true { spawn-sh "playerctl previous"; }
 }
 
+
+// DMS Include Configs
+include "dms/layout.kdl"
+include "dms/cursor.kdl"
+include "dms/input.kdl"
+include "dms/binds.kdl"
